@@ -1,0 +1,25 @@
+# Node modules
+node_modules/
+
+# Firebase SDK configuration files
+firebase-*.json
+
+# Compiled output
+dist/
+build/
+out/
+tmp/
+temp/
+
+# dotenv environment variables file
+.env.development
+.env.test
+.env.local
+.env.production
+
+# VSCode settings
+.vscode/launch.json
+.vscode/settings.json
+
+# Unwanted files
+*.ignore.ts
