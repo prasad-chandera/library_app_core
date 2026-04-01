@@ -16,6 +16,7 @@ declare module 'express-serve-static-core' {
 import { UserInterface } from '../interfaces/User'
 import User from '../models/users.mysql'
 import { CustomError } from './errorHandler'
+import { Platforms } from './headers'
 
 
 export function getFirebaseUser(
@@ -51,14 +52,22 @@ export function getFirebaseUser(
 
 export async function getUserDetails(
 	req: Request,
-	_res: Response,
+	res: Response,
 	next: NextFunction
 ): Promise<void> {
 	try {
+        const platform = req.headers.platform
+        if (!Platforms.includes(platform as string)) {
+            const error = new CustomError('FORBIDDEN', 'Source headers missing.')
+            error.throwError(req, res)
+            return
+        }
 		if (!req.fbUser) {
 			next()
 			return
 		}
+
+       
 
 		const { uid } = req.fbUser
 		const user = await User.findOne({
@@ -66,7 +75,7 @@ export async function getUserDetails(
 		})
 		if (!user) {
 			const error = new CustomError('FORBIDDEN', 'User not found or inactive.')
-			error.throwError(req, _res)
+			error.throwError(req, res)
 			return
 		}
 
@@ -88,6 +97,6 @@ export async function getUserDetails(
 			'INTERNAL_SERVER_ERROR',
 			`An error occurred while fetching user details${message}.`
 		)
-		error.throwError(req, _res)
+		error.throwError(req, res)
 	}
 }
