@@ -1,7 +1,7 @@
 import express from "express";
 import cors from "cors";
 import helmet from "helmet";
-import { getFirebaseUser } from "./middlewares/auth"; 
+import { getFirebaseUser ,getUserDetails} from "./middlewares/auth"; 
 import indexRouter from './routes/index'
 
 const app = express();
@@ -20,6 +20,7 @@ app.get("/", (_req, res) => {
 });
 
 app.use('/', getFirebaseUser)
+app.use('/', getUserDetails)
 app.use('/api', indexRouter)
 // TODO: mount routes
 // TODO: mount Swagger docs

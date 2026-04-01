@@ -1,5 +1,6 @@
 import { Sequelize } from "sequelize-typescript";
 import CONFIG from "./config";
+import path from "path";
 
 const config =  {
   host: CONFIG.dbConfig.DB_HOST,
@@ -18,7 +19,7 @@ const sequalize = new Sequelize(
     password: config.password,
     database: config.database,
     dialect: 'mysql',
-    models: [__dirname + '/models/*.mysql.{ts,js}'],
+    models: [path.join(__dirname, '../models/*.mysql.{ts,js}')],
     logging: false,
   }
 );
