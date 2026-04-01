@@ -12,8 +12,12 @@ const dbConfig = {
     DB_PASSWORD: process.env.DB_PASSWORD,
 }
 
+const firebaseConfig = {
+	GOOGLE_APPLICATION_CREDENTIALS: process.env.GOOGLE_APPLICATION_CREDENTIALS
+}
 
 export default {
     appConfig,
-    dbConfig
+    dbConfig,
+    firebaseConfig
 }

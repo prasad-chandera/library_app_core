@@ -1,0 +1,1 @@
+export const Platforms = ['WEB', 'ANDROID', 'IOS']

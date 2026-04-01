@@ -22,6 +22,9 @@ export class User extends Model {
   firstName!: string;
 
   @Column(DataType.STRING)
+  emailId!: string;
+
+  @Column(DataType.STRING)
   lastName!: string;
 
   @Column(DataType.STRING)

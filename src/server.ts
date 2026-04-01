@@ -1,35 +1,51 @@
-import dotenv from "dotenv";
-dotenv.config({
-    path: `.env.${process.env.NODE_ENV || "development"}`,
-});
-
 import express from "express";
 import cors from "cors";
 import helmet from "helmet";
-import db from "./configs/db-connect-mysql";
 
 const app = express();
-const PORT = process.env.APP_PORT;
 
 app.use(helmet());
 app.use(cors());
-app.use(express.json());
 
+// Body parsers
+app.use(express.json({ limit: '50mb' }))
+app.use(express.urlencoded({ extended: false, limit: '50mb' }))
+
+
+// Health check
 app.get("/", (_req, res) => {
   res.json({ message: "Library API is running" });
 });
 
-const start = async () => {
-  try {
-    await db.authenticate();
-    console.log("Database connected successfully.");
-    app.listen(PORT, () => {
-      console.log(`Server is running on port ${PORT}`);
-    });
-  } catch (error) {
-    console.error("Unable to connect to the database:", error);
-    process.exit(1);
-  }
-};
+// TODO: mount routes
+// TODO: mount Swagger docs
 
-start();
+app.use(
+	(
+		err: Error,
+		req: express.Request,
+		res: express.Response,
+		// eslint-disable-next-line @typescript-eslint/no-unused-vars
+		_next: express.NextFunction
+	) => {
+		// Log error for debugging
+		// eslint-disable-next-line no-console
+		console.error('[Global Error Handler]', {
+			error: err.message,
+			stack: err.stack,
+			path: req.path,
+			method: req.method
+		})
+
+		// Determine status code
+		const statusCode = (err as { statusCode?: number }).statusCode || 500
+
+		// Send error response
+		res.status(statusCode).json({
+			error: err.name || 'InternalServerError',
+			message: err.message || 'An unexpected error occurred',
+			...(process.env.NODE_ENV === 'development' && { stack: err.stack })
+		})
+	}
+)
+export default app;
