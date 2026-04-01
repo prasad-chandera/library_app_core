@@ -11,33 +11,60 @@ import {
   tableName: "books",
   timestamps: false,
 })
-export class Book extends Model {
+export default class Book extends Model {
   @PrimaryKey
   @AutoIncrement
-  @Column(DataType.INTEGER)
-  idBook!: number;
+  @Column({
+    type: DataType.INTEGER,
+    allowNull: false,
+  })
+  declare idBook: number;
 
-  @Column(DataType.INTEGER)
-  createdBy!: number;
+  @Column({
+    type: DataType.INTEGER,
+    allowNull: false,
+  })
+  declare createdBy: number;
 
-  @Column(DataType.STRING)
-  title!: string;
+  @Column({
+    type: DataType.STRING(255),
+    allowNull: false,
+  })
+  declare title: string;
 
-  @Column(DataType.TEXT)
-  description?: string;
+  @Column({
+    type: DataType.TEXT,
+    allowNull: true,
+  })
+  declare description: string | null;
 
-  @Column(DataType.STRING)
-  imageUrl?: string;
+  @Column({
+    type: DataType.STRING(500),
+    allowNull: true,
+  })
+  declare imageUrl: string | null;
 
-  @Column(DataType.STRING)
-  authorFirstName!: string;
+  @Column({
+    type: DataType.STRING(255),
+    allowNull: false,
+  })
+  declare authorFirstName: string;
 
-  @Column(DataType.STRING)
-  authorLastName!: string;
+  @Column({
+    type: DataType.STRING(255),
+    allowNull: false,
+  })
+  declare authorLastName: string;
 
-  @Column(DataType.DECIMAL(10, 2))
-  price!: number;
+  @Column({
+    type: DataType.DECIMAL(10, 2),
+    allowNull: false,
+  })
+  declare price: number;
 
-  @Column(DataType.DATE)
-  createdAt!: Date;
+  @Column({
+    type: DataType.DATE,
+    allowNull: false,
+  })
+  declare createdAt: Date;
 }

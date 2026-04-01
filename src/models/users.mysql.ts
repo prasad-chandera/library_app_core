@@ -12,27 +12,55 @@ import {
   tableName: "users",
   timestamps: false,
 })
-export class User extends Model {
+export default class User extends Model {
   @PrimaryKey
   @AutoIncrement
-  @Column(DataType.INTEGER)
-  idUser!: number;
+  @Column({
+    type: DataType.INTEGER,
+    allowNull: false,
+  })
+  declare idUser: number;
 
-  @Column(DataType.STRING)
-  firstName!: string;
+  
+	@Column({
+		type: DataType.STRING(128),
+		allowNull: true
+	})
+	declare uid: string | null
 
-  @Column(DataType.STRING)
-  emailId!: string;
+  @Column({
+    type: DataType.STRING(255),
+    allowNull: false,
+  })
+  declare firstName: string;
 
-  @Column(DataType.STRING)
-  lastName!: string;
+  @Column({
+    type: DataType.STRING(255),
+    allowNull: false,
+  })
+  declare emailId: string;
 
-  @Column(DataType.STRING)
-  profileImageUrl?: string;
+  @Column({
+    type: DataType.STRING(255),
+    allowNull: false,
+  })
+  declare lastName: string;
 
-  @Column(DataType.STRING)
-  gender?: string;
+  @Column({
+    type: DataType.STRING(500),
+    allowNull: true,
+  })
+  declare profileImageUrl: string | null;
 
-  @Column(DataType.DATE)
-  createdAt!: Date;
+  @Column({
+    type: DataType.STRING(50),
+    allowNull: true,
+  })
+  declare gender: string | null;
+
+  @Column({
+    type: DataType.DATE,
+    allowNull: false,
+  })
+  declare createdAt: Date;
 }
